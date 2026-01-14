@@ -1,0 +1,30 @@
+<header class="header">
+  <div class="header-container">
+    <div class="header-logo">
+      <h1>💰 SmartFinance</h1>
+    </div>
+
+    <nav class="header-nav" [class.mobile-open]="mobileMenuOpen">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/transactions" routerLinkActive="active">Transações</a>
+      <a routerLink="/goals" routerLinkActive="active">Metas</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" (click)="toggleTheme()" title="Alternar tema">
+        {{ isDarkMode ? '🌙' : '☀️' }}
+      </button>
+
+      <div class="user-menu" *ngIf="currentUser">
+        <span class="user-name">{{ currentUser.name }}</span>
+        <button class="logout-btn" (click)="logout()">Sair</button>
+      </div>
+
+      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>

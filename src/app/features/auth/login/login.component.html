@@ -1,0 +1,62 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>SmartFinance</h1>
+      <p>Controle Financeiro Pessoal</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          class="form-control"
+          [class.is-invalid]="email?.invalid && email?.touched"
+        />
+        <small *ngIf="email?.hasError('required')" class="text-danger">
+          Email é obrigatório
+        </small>
+        <small *ngIf="email?.hasError('email')" class="text-danger">
+          Email inválido
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          class="form-control"
+          [class.is-invalid]="password?.invalid && password?.touched"
+        />
+        <small *ngIf="password?.hasError('required')" class="text-danger">
+          Senha é obrigatória
+        </small>
+        <small *ngIf="password?.hasError('minlength')" class="text-danger">
+          Mínimo 6 caracteres
+        </small>
+      </div>
+
+      <div *ngIf="error" class="alert alert-danger">
+        {{ error }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary btn-block"
+        [disabled]="form.invalid || loading"
+      >
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>Demo: Use qualquer email e senha</p>
+    </div>
+  </div>
+</div>

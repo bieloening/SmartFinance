@@ -1,0 +1,147 @@
+<div class="goals-container">
+  <div class="goals-header">
+    <h1>Metas Financeiras</h1>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancelar' : '+ Nova Meta' }}
+    </button>
+  </div>
+
+  <!-- Formulário -->
+  <div *ngIf="showForm" class="form-section">
+    <h2>{{ editingId ? 'Editar' : 'Nova' }} Meta</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="goal-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Nome da Meta</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Ex: Viagem para o exterior"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Categoria</label>
+          <input
+            id="category"
+            type="text"
+            formControlName="category"
+            placeholder="Ex: Lazer, Investimento"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="targetAmount">Valor Alvo</label>
+          <input
+            id="targetAmount"
+            type="number"
+            formControlName="targetAmount"
+            placeholder="0.00"
+            step="0.01"
+            min="0"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">Data Limite</label>
+          <input
+            id="deadline"
+            type="date"
+            formControlName="deadline"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Prioridade</label>
+          <select
+            id="priority"
+            formControlName="priority"
+            class="form-control"
+          >
+            <option value="low">Baixa</option>
+            <option value="medium">Média</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+          {{ editingId ? 'Atualizar' : 'Criar' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="toggleForm()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de Metas -->
+  <div class="goals-section">
+    <div *ngIf="goals.length === 0" class="empty-state">
+      <p>Nenhuma meta criada. Crie sua primeira meta para começar!</p>
+    </div>
+
+    <div *ngFor="let goal of goals" class="goal-card">
+      <div class="goal-header">
+        <div class="goal-info">
+          <h3 class="goal-name">{{ goal.name }}</h3>
+          <p class="goal-category">{{ goal.category }}</p>
+        </div>
+        <div class="goal-badges">
+          <span class="priority" [class]="goal.priority">
+            {{ getPriorityLabel(goal.priority) }}
+          </span>
+          <span class="deadline" [class.urgent]="daysUntilDeadline(goal.deadline) <= 30">
+            {{ daysUntilDeadline(goal.deadline) }} dias
+          </span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-bar">
+          <div class="progress" [style.width.%]="getProgress(goal)"></div>
+        </div>
+        <div class="progress-info">
+          <span class="current">R$ {{ goal.currentAmount.toFixed(2) }}</span>
+          <span class="target">/ R$ {{ goal.targetAmount.toFixed(2) }}</span>
+          <span class="percentage">{{ getProgress(goal).toFixed(0) }}%</span>
+        </div>
+      </div>
+
+      <div class="update-progress">
+        <input
+          type="number"
+          placeholder="Adicionar valor"
+          [(ngModel)]="updatingAmount[goal.id]"
+          step="0.01"
+          min="0"
+          class="form-control"
+        />
+        <button
+          class="btn btn-sm btn-update"
+          (click)="updateProgress(goal.id)"
+          [disabled]="!updatingAmount[goal.id] || updatingAmount[goal.id] <= 0"
+        >
+          Adicionar
+        </button>
+      </div>
+
+      <div class="goal-actions">
+        <button class="btn btn-sm btn-edit" (click)="editGoal(goal)">
+          Editar
+        </button>
+        <button class="btn btn-sm btn-delete" (click)="deleteGoal(goal.id)">
+          Deletar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

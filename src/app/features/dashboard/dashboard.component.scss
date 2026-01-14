@@ -1,0 +1,390 @@
+.dashboard-container {
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  h1 {
+    margin: 0;
+    color: #333;
+  }
+
+  .month-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    label {
+      font-weight: 600;
+      color: #666;
+    }
+
+    .form-control {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+  }
+}
+
+// Cards Grid
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    h3 {
+      margin: 0 0 15px 0;
+      color: #666;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .amount {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+
+      &.positive {
+        color: #43e97b;
+      }
+
+      &.negative {
+        color: #fa709a;
+      }
+    }
+
+    &.balance-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+
+      h3,
+      .amount {
+        color: white;
+      }
+    }
+
+    &.income-card {
+      border-left: 4px solid #43e97b;
+    }
+
+    &.expense-card {
+      border-left: 4px solid #fa709a;
+    }
+  }
+}
+
+// Charts Section
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+
+  .chart-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      margin: 0 0 20px 0;
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    canvas {
+      max-height: 300px;
+    }
+  }
+}
+
+// Transactions Section
+.recent-section,
+.goals-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 20px 0;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #f0f0f0;
+    }
+
+    .transaction-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+
+      .category {
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .description {
+        color: #999;
+        font-size: 12px;
+      }
+    }
+
+    .transaction-amount {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fa709a;
+
+      &.income {
+        color: #43e97b;
+      }
+    }
+  }
+}
+
+// Goals Section
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .goal-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      .goal-name {
+        font-weight: 600;
+        color: #333;
+      }
+
+      .goal-priority {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 4px;
+
+        &.low {
+          background: #e8f5e9;
+          color: #2e7d32;
+        }
+
+        &.medium {
+          background: #fff3e0;
+          color: #e65100;
+        }
+
+        &.high {
+          background: #ffebee;
+          color: #c62828;
+        }
+      }
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+
+      .progress {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s;
+      }
+    }
+
+    .goal-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #666;
+    }
+  }
+}
+
+// Dark mode
+:host-context(.dark-mode) {
+  .dashboard-container {
+    .dashboard-header {
+      h1 {
+        color: #e0e0e0;
+      }
+
+      .month-selector {
+        label {
+          color: #aaa;
+        }
+
+        .form-control {
+          background: #1a1a1a;
+          border-color: #444;
+          color: #e0e0e0;
+        }
+      }
+    }
+
+    .card {
+      background: #252526;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+      &:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      }
+
+      h3 {
+        color: #aaa;
+      }
+    }
+
+    .chart-container,
+    .recent-section,
+    .goals-section {
+      background: #252526;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+      h2 {
+        color: #e0e0e0;
+      }
+    }
+
+    .transaction-item {
+      background: #1a1a1a;
+
+      &:hover {
+        background: #2a2a2b;
+      }
+
+      .transaction-info {
+        .category {
+          color: #e0e0e0;
+        }
+
+        .description {
+          color: #999;
+        }
+      }
+    }
+
+    .goal-item {
+      background: #1a1a1a;
+
+      .goal-header {
+        .goal-name {
+          color: #e0e0e0;
+        }
+      }
+
+      .progress-bar {
+        background: #444;
+      }
+
+      .goal-info {
+        color: #aaa;
+      }
+    }
+  }
+}
+
+// Mobile responsive
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 20px 15px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+
+    .chart-container {
+      canvas {
+        max-height: 250px;
+      }
+    }
+  }
+}

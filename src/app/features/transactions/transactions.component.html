@@ -1,0 +1,153 @@
+<div class="transactions-container">
+  <div class="transactions-header">
+    <h1>Transações</h1>
+    <button class="btn btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancelar' : '+ Nova Transação' }}
+    </button>
+  </div>
+
+  <!-- Formulário -->
+  <div *ngIf="showForm" class="form-section">
+    <h2>{{ editingId ? 'Editar' : 'Nova' }} Transação</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="transaction-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="type">Tipo</label>
+          <select
+            id="type"
+            formControlName="type"
+            (change)="onTypeChange()"
+            class="form-control"
+          >
+            <option value="income">Receita</option>
+            <option value="expense">Despesa</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Valor</label>
+          <input
+            id="amount"
+            type="number"
+            formControlName="amount"
+            placeholder="0.00"
+            step="0.01"
+            min="0"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Categoria</label>
+          <select
+            id="category"
+            formControlName="category"
+            class="form-control"
+          >
+            <option value="">Selecione uma categoria</option>
+            <option *ngFor="let cat of getCategories()" [value]="cat">
+              {{ cat }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Data</label>
+          <input
+            id="date"
+            type="date"
+            formControlName="date"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Descrição</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          placeholder="Descreva a transação..."
+          class="form-control"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+          {{ editingId ? 'Atualizar' : 'Adicionar' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="toggleForm()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <label for="filterType">Filtrar por tipo:</label>
+      <select
+        id="filterType"
+        [(ngModel)]="filterType"
+        (change)="applyFilters()"
+        class="form-control"
+      >
+        <option value="all">Todos</option>
+        <option value="income">Receitas</option>
+        <option value="expense">Despesas</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="search">Pesquisar:</label>
+      <input
+        id="search"
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="applyFilters()"
+        placeholder="Categoria ou descrição..."
+        class="form-control"
+      />
+    </div>
+  </div>
+
+  <!-- Lista de Transações -->
+  <div class="transactions-section">
+    <div *ngIf="filteredTransactions.length === 0" class="empty-state">
+      <p>Nenhuma transação encontrada</p>
+    </div>
+
+    <div *ngFor="let transaction of filteredTransactions" class="transaction-card">
+      <div class="transaction-content">
+        <div class="transaction-header">
+          <span class="category">{{ transaction.category }}</span>
+          <span class="type" [class]="transaction.type">
+            {{ getTypeLabel(transaction.type) }}
+          </span>
+        </div>
+        <p class="description">{{ transaction.description }}</p>
+        <span class="date">
+          {{ transaction.date | date: 'dd/MM/yyyy' }}
+        </span>
+      </div>
+
+      <div class="transaction-actions">
+        <span class="amount" [class]="transaction.type">
+          {{ transaction.type === 'income' ? '+' : '-' }} R$ {{ transaction.amount.toFixed(2) }}
+        </span>
+        <div class="buttons">
+          <button class="btn btn-sm btn-edit" (click)="editTransaction(transaction)">
+            ✎
+          </button>
+          <button class="btn btn-sm btn-delete" (click)="deleteTransaction(transaction.id)">
+            🗑
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
